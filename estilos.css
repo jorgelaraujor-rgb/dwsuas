@@ -12,6 +12,7 @@
     --texto: #2c3e50;
 }
 
+/* CORREGIDO: Era '-' en lugar de '*' */
 * {
     margin: 0;
     padding: 0;
@@ -47,7 +48,7 @@ h2 {
 
 h3 {
     font-size: 20px;
-    font-weight: 400;
+    font-weight: 700;
     color: var(--azul-oscuro);
     margin-bottom: 8px;
 }
@@ -69,10 +70,12 @@ li {
     font-weight: 300;
 }
 
+/* CORREGIDO: Padding lateral aumentado para evitar que el texto toque las orillas */
 .contenedor-1080 {
+    width: 100%;
     max-width: 1080px;
     margin: 0 auto;
-    padding: 0 15px;
+    padding: 0 24px;
 }
 
 /* ENCABEZADO Y MENÚ */
@@ -217,7 +220,8 @@ li {
     margin-bottom: 16px;
 }
 
-.Subtitulo-noticias {
+/* CORREGIDO: En minúsculas para coincidir con el HTML */
+.subtitulo-noticias {
     margin-bottom: 20px;
 }
 
@@ -231,7 +235,7 @@ li {
     background-color: var(--blanco);
     border: 1px solid var(--arena-medio);
     border-radius: 5px;
-    padding: 15px;
+    padding: 18px;
 }
 
 .tarjeta-noticia img {
@@ -255,16 +259,69 @@ li {
 }
 
 /* CONVOCATORIAS Y EVENTOS */
-#convocatorias article {
+.tarjeta-convocatoria {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: space-between;
     background-color: #f5f7fa;
     border-left: 4px solid var(--azul-medio);
-    border-radius: 4px;
-    padding: 15px;
-    margin-bottom: 15px;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
 }
 
-#convocatorias ul {
-    margin: 8px 0 10px 20px;
+.contenido-convocatoria {
+    flex: 1;
+}
+
+.tarjeta-convocatoria ul,
+.tarjeta-evento ul {
+    margin: 10px 0 14px 20px;
+}
+
+.marco-imagen-convocatoria {
+    flex: 0 0 260px;
+    text-align: center;
+}
+
+.marco-imagen-convocatoria img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--arena-medio);
+    display: block;
+}
+
+.marco-imagen-convocatoria figcaption {
+    font-size: 13px;
+    color: #555;
+    margin-top: 6px;
+}
+
+.tarjeta-evento {
+    background-color: var(--crema-oficial);
+    border-left: 4px solid var(--dorado-menu);
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.btn-registro {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 8px 16px;
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-registro:hover {
+    background-color: var(--azul-medio);
 }
 
 .tabla-responsiva {
@@ -287,7 +344,7 @@ li {
 #eventos th,
 #eventos td {
     border: 1px solid var(--arena-medio);
-    padding: 10px;
+    padding: 12px;
     text-align: left;
 }
 
@@ -400,7 +457,7 @@ li {
 .footer-copy {
     background-color: var(--azul-medio);
     text-align: center;
-    padding: 12px;
+    padding: 12px 0;
 }
 
 .footer-copy p {
@@ -424,11 +481,15 @@ li {
         scroll-padding-top: 180px;
     }
 
+    .contenedor-1080 {
+        padding: 0 16px;
+    }
+
     .header-uas {
         max-height: 100vh; 
         overflow-y: auto;
     }
-    /* encabezado para telefono */
+
     .encabezado-principal {
         height: auto;
         background: linear-gradient(180deg, var(--dorado-menu) 48px, var(--azul-oscuro) 48px, var(--azul-medio) 100%);
@@ -471,7 +532,6 @@ li {
         font-size: 24px;
     }
 
-    /* hamburguesa */
     .boton-hamburguesa {
         order: 4;
         display: block;
@@ -486,7 +546,6 @@ li {
         display: none;
     }
 
-    /* Menú */
     .menu-principal {
         display: none;
     }
@@ -512,6 +571,18 @@ li {
 
     .contenedor-noticias {
         flex-direction: column;
+    }
+
+    /* En móvil, la imagen de la convocatoria baja debajo del texto */
+    .tarjeta-convocatoria {
+        flex-direction: column;
+    }
+
+    .marco-imagen-convocatoria {
+        flex: none;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
     }
 
     .footer-grid {
